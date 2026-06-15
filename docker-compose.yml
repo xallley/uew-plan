@@ -1,0 +1,23 @@
+# Production-parity stack (per spec: PostgreSQL + optional Redis).
+# For the zero-config dev path you don't need this — the server falls back to SQLite.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: uew
+      POSTGRES_PASSWORD: uew
+      POSTGRES_DB: uew_plan
+    ports: ['5432:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U uew']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ['6379:6379']
+
+volumes:
+  pgdata:

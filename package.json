@@ -1,0 +1,14 @@
+{
+  "name": "uew-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UEW plan — run the whole app (UI + API) as one local process",
+  "scripts": {
+    "setup": "npm --prefix server install --include=dev && npm --prefix web install --include=dev && npm --prefix web run build && npm --prefix server run build && npm --prefix server run seed",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "sync": "npm --prefix server run sync",
+    "demo:setup": "npm --prefix server install --omit=optional --include=dev && npm --prefix web install --include=dev && npm --prefix web run build && npm --prefix server run build",
+    "demo": "npm --prefix server run demo"
+  }
+}
